@@ -1,45 +1,35 @@
 class Chord < Formula
   desc "Full-screen terminal client for ACP coding agents"
   homepage "https://github.com/IKatsuba/chord"
-  version "0.74.0"
+  version "0.79.0"
   license "MIT"
 
   on_macos do
+    depends_on macos: :sequoia
+
     on_arm do
-      url "https://github.com/IKatsuba/chord/releases/download/v0.74.0/chord-darwin-arm64.tar.gz"
-      sha256 "89dea66e6048ef2f065c09bf1f2bb576def9e0854800c4079ca1f3d843bea752"
+      url "https://github.com/IKatsuba/chord/releases/download/v0.79.0/chord-darwin-arm64.tar.gz"
+      sha256 "4947c7db7c9f0166df5d0fd20ac40d71bff0a35c5385dc0d6beee21869325ef4"
     end
     on_intel do
-      url "https://github.com/IKatsuba/chord/releases/download/v0.74.0/chord-darwin-x64.tar.gz"
-      sha256 "32f4c50db39357fe6af2d4d0ce98ead655d8e9b51f496e8148f4d7b63a3cee79"
+      url "https://github.com/IKatsuba/chord/releases/download/v0.79.0/chord-darwin-x64.tar.gz"
+      sha256 "787d2f2ab92ce73fdc47efe082871c305535c81885a98162a59109014d3e67da"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/IKatsuba/chord/releases/download/v0.74.0/chord-linux-arm64.tar.gz"
-      sha256 "6d2c921a82e3410eb91b71894a62f262cd916cf38d6a7e851ebf9c7395701797"
+      url "https://github.com/IKatsuba/chord/releases/download/v0.79.0/chord-linux-arm64.tar.gz"
+      sha256 "e97df0dd70e05378480079c15bbeacea0e6c915b4c1ef162a3ec6aa6d8a3a76a"
     end
     on_intel do
-      url "https://github.com/IKatsuba/chord/releases/download/v0.74.0/chord-linux-x64.tar.gz"
-      sha256 "65c84fca50ae6e47d96934d427a971eacf922994463b397e50e92ef734b1f2fa"
+      url "https://github.com/IKatsuba/chord/releases/download/v0.79.0/chord-linux-x64.tar.gz"
+      sha256 "ac1124b8f0e272a56bdb167d186476863f344dd26be55aa41f07082c906c4fc1"
     end
   end
 
   def install
-    libexec.install "chord"
-    (bin/"chord").write <<~SH
-      #!/bin/sh
-      if [ "${DART_VM_OPTIONS+set}" = set ]; then
-        CHORD_LAUNCHER_DART_VM_OPTIONS="set:$DART_VM_OPTIONS"
-      else
-        CHORD_LAUNCHER_DART_VM_OPTIONS=unset
-      fi
-      DART_VM_OPTIONS="--new_gen_semi_max_size=16,--idle_timeout_micros=1000000"
-      export CHORD_LAUNCHER_DART_VM_OPTIONS DART_VM_OPTIONS
-      exec "#{libexec}/chord" "$@"
-    SH
-    chmod 0755, bin/"chord"
+    bin.install "chord"
   end
 
   test do
