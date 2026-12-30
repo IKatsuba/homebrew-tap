@@ -1,30 +1,30 @@
 class Chord < Formula
   desc "Full-screen terminal client for ACP coding agents"
   homepage "https://github.com/IKatsuba/chord"
-  version "0.79.0"
+  version "0.80.0"
   license "MIT"
 
   on_macos do
     depends_on macos: :sequoia
 
     on_arm do
-      url "https://github.com/IKatsuba/chord/releases/download/v0.79.0/chord-darwin-arm64.tar.gz"
-      sha256 "4947c7db7c9f0166df5d0fd20ac40d71bff0a35c5385dc0d6beee21869325ef4"
+      url "https://github.com/IKatsuba/chord/releases/download/v0.80.0/chord-darwin-arm64.tar.gz"
+      sha256 "96dec2deb1130c05b0bc70e051807489375731714ecfb3d8060c3177c43943f5"
     end
     on_intel do
-      url "https://github.com/IKatsuba/chord/releases/download/v0.79.0/chord-darwin-x64.tar.gz"
-      sha256 "787d2f2ab92ce73fdc47efe082871c305535c81885a98162a59109014d3e67da"
+      url "https://github.com/IKatsuba/chord/releases/download/v0.80.0/chord-darwin-x64.tar.gz"
+      sha256 "eccdd11a2c9f825ec7ee592e9e84e915ae486236f0971d9adc13848ed56bdec2"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/IKatsuba/chord/releases/download/v0.79.0/chord-linux-arm64.tar.gz"
-      sha256 "e97df0dd70e05378480079c15bbeacea0e6c915b4c1ef162a3ec6aa6d8a3a76a"
+      url "https://github.com/IKatsuba/chord/releases/download/v0.80.0/chord-linux-arm64.tar.gz"
+      sha256 "3dd9ee63a6d0a5e09c3aedba75eaf0a2910a1ac1f927a4284dbcd5b53c1c6f9f"
     end
     on_intel do
-      url "https://github.com/IKatsuba/chord/releases/download/v0.79.0/chord-linux-x64.tar.gz"
-      sha256 "ac1124b8f0e272a56bdb167d186476863f344dd26be55aa41f07082c906c4fc1"
+      url "https://github.com/IKatsuba/chord/releases/download/v0.80.0/chord-linux-x64.tar.gz"
+      sha256 "d1eb0b26647ac88d942b9cd42404eb3cc05b2e5378e26c657e995f8417984b90"
     end
   end
 
